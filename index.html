@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Your Flow | Period Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">KNOW YOUR FLOW<span>.</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#tracker">Cycle Tracker</a>
+            <a href="#calendar">Calendar</a>
+            <a href="#insights">Insights</a>
+            <a href="#wellness">Wellness</a>
+        </nav>
+
+        <button class="nav-button">Get Started</button>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p class="tagline">YOUR CYCLE, YOUR STORY</p>
+
+                <h1>
+                    Understand your body.
+                    <span>Embrace your flow.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A little more awareness, a little more self-care.
+                    Track your cycle, understand your patterns and
+                    make every phase about you.
+                </p>
+
+                <a href="#tracker" class="hero-button">
+                    Explore your cycle →
+                </a>
+
+                <p class="privacy-note">
+                    ♡ Your journey is personal. Your data matters.
+                </p>
+            </div>
+
+            <div class="hero-image">
+                <div class="flower-circle">🌷</div>
+                <div class="floating-card">
+                    <span>✨</span>
+                    <p>Take time for yourself today.</p>
+                </div>
+            </div>
+
+        </section>
+
+       
+<!-- Cycle Tracker Section -->
+<section class="tracker" id="tracker">
+
+    <p class="tagline">GET TO KNOW YOUR BODY</p>
+
+    <h2>Your cycle, made simple.</h2>
+
+    <p>Start tracking your cycle with a few details.</p>
+
+    <div class="tracker-card">
+
+        <label for="lastPeriod">
+            When did your last period start?
+        </label>
+
+        <input type="date" id="lastPeriod">
+
+        <label for="cycleLength">
+            Average cycle length (days)
+        </label>
+
+        <input
+            type="number"
+            id="cycleLength"
+            min="21"
+            max="45"
+            value="28"
+        >
+
+        <button id="calculateBtn">
+            Calculate my cycle ♡
+        </button>
+
+        <div id="cycleResult" class="result"></div>
+
+        <button id="clearBtn" class="clear-button" type="button">
+            Clear saved details
+        </button>
+
+        <p class="privacy-message">
+            Your entries are saved only in this browser.
+            Avoid saving personal details on shared devices.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CYCLE CALENDAR -->
+<section class="calendar-section" id="calendar">
+
+    <p class="tagline">YOUR PERSONAL CYCLE CALENDAR</p>
+
+    <h2>Every day tells a story.</h2>
+
+    <p class="calendar-description">
+        Keep track of your cycle, one day at a time.
+    </p>
+
+    <div class="calendar-card">
+
+        <div class="calendar-header">
+
+            <button id="prevMonth" aria-label="Previous month">
+                &#10094;
+            </button>
+
+            <h3 id="monthYear"></h3>
+
+            <button id="nextMonth" aria-label="Next month">
+                &#10095;
+            </button>
+
+        </div>
+
+        <div class="calendar-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+        </div>
+
+        <div class="calendar-days" id="calendarDays">
+        </div>
+
+        <div class="calendar-legend">
+            <span><i class="today-dot"></i> Today</span>
+            <span><i class="period-dot"></i> Estimated date</span>
+        </div>
+
+        <div id="selectedDate" class="selected-date">
+            Select a date to view it.
+        </div>
+
+    </div>
+
+</section>
+<!-- CYCLE INSIGHTS SECTION -->
+<section class="insights-section" id="insights">
+
+    <p class="tagline">A LITTLE MORE ABOUT YOU</p>
+
+    <h2>Your cycle insights.</h2>
+
+    <p class="insights-description">
+        Get to know your patterns through your saved entries.
+    </p>
+
+    <!-- INSIGHT CARDS -->
+    <div class="insight-grid">
+
+        <div class="insight-card">
+            <span class="insight-icon">🌸</span>
+            <h3 id="averageCycle">--</h3>
+            <p>Average cycle length</p>
+        </div>
+
+        <div class="insight-card">
+            <span class="insight-icon">📝</span>
+            <h3 id="totalEntries">0</h3>
+            <p>Wellness entries</p>
+        </div>
+
+        <div class="insight-card">
+            <span class="insight-icon">😊</span>
+            <h3 id="latestMood">--</h3>
+            <p>Most recent mood</p>
+        </div>
+
+    </div>
+
+    <!-- CYCLE INFORMATION -->
+    <div class="insight-history">
+
+        <h3>Your cycle information</h3>
+
+        <div id="cycleHistory">
+            Your cycle information will appear here.
+        </div>
+
+    </div>
+
+    <!-- MOOD HISTORY -->
+    <div class="insight-history">
+
+        <h3>Your wellness journey</h3>
+
+        <div id="wellnessHistory">
+            Your wellness entries will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MOOD AND SYMPTOM TRACKER -->
+<section class="wellness" id="wellness">
+
+    <p class="tagline">YOUR DAILY WELLNESS JOURNAL</p>
+
+    <h2>How are you feeling today?</h2>
+
+    <p>Take a moment to check in with yourself.</p>
+
+    <div class="mood-card">
+
+        <h3>Choose your mood</h3>
+
+        <div class="mood-options">
+
+            <button class="mood-option" data-mood="Happy">
+                😊
+                <span>Happy</span>
+            </button>
+
+            <button class="mood-option" data-mood="Calm">
+                😌
+                <span>Calm</span>
+            </button>
+
+            <button class="mood-option" data-mood="Tired">
+                😴
+                <span>Tired</span>
+            </button>
+
+            <button class="mood-option" data-mood="Sad">
+                😔
+                <span>Sad</span>
+            </button>
+
+            <button class="mood-option" data-mood="Stressed">
+                😣
+                <span>Stressed</span>
+            </button>
+
+        </div>
+
+        <h3>Any symptoms today?</h3>
+
+        <div class="symptom-options">
+
+            <label>
+                <input type="checkbox" value="Cramps">
+                Cramps
+            </label>
+
+            <label>
+                <input type="checkbox" value="Headache">
+                Headache
+            </label>
+
+            <label>
+                <input type="checkbox" value="Bloating">
+                Bloating
+            </label>
+
+            <label>
+                <input type="checkbox" value="Acne">
+                Acne
+            </label>
+
+            <label>
+                <input type="checkbox" value="Fatigue">
+                Fatigue
+            </label>
+
+            <label>
+                <input type="checkbox" value="No symptoms">
+                No symptoms
+            </label>
+
+        </div>
+
+        <h3>Daily notes</h3>
+
+        <textarea
+            id="dailyNotes"
+            placeholder="Write a little about your day..."
+            rows="4"
+            maxlength="500"
+        ></textarea>
+
+        <button id="saveMoodBtn">
+            Save today's entry ♡
+        </button>
+
+        <p id="moodMessage" class="mood-message"></p>
+
+    </div>
+
+    <div class="history-card">
+
+        <h3>Your previous entries</h3>
+
+        <div id="moodHistory">
+            <p>No entries yet. Start your wellness journal!</p>
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ♡ | Know Your Flow © 2026</p>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
